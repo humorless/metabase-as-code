@@ -4,7 +4,8 @@ An agent skill (`SKILL.md`) that makes AI coding agents keep Metabase cards, mod
 and deploy them with the official [`mb` CLI](https://github.com/metabase/metabase-cli), instead of clicking or calling
 the API until the content exists only inside Metabase.
 
-> **Version 0.3.0**: `mbac --version` prints the version, so a project that copies `mbac.mjs` can tell which release it has.
+> **Version 0.3.1**: the skill's description is now a trigger condition (`Use when ...`), and `mbac init` refuses to
+> create `metabase/metabase/`.
 > One skill, `metabase-as-code`, with its push tool `mbac`. See [CHANGELOG](#changelog).
 
 ## Why This Skill?
@@ -210,6 +211,12 @@ archive the item there and remove its entry from `ids/<profile>.json`.
 - **One tool, no dependencies**: `mbac` is a single Node script that only calls `mb`.
 
 ## Changelog
+
+### 0.3.1 Release (2026-12-01)
+
+- **metabase-as-code**: [v0.3.1](./skills/metabase-as-code/CHANGELOG.md)
+  - `SKILL.md` description is a trigger condition (`Use when ...`), not a summary; evals rerun, 14/14 vs 10/14
+  - `mbac init` refuses to run inside a directory named `metabase` without `--root`
 
 ### 0.3.0 Release (2026-12-01)
 

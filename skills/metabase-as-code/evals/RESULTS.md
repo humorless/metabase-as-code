@@ -1,5 +1,27 @@
 # Eval results
 
+## Iteration 2 (2026-12-01)
+
+Same three evals after the description was rewritten as a trigger condition ("Use when ...") without the summary of
+what the skill does. One run per configuration, Claude Opus 5.5, Metabase 0.61.3 (open source, Sample Database).
+
+| Eval | With skill | Without skill | Difference |
+| --- | --- | --- | --- |
+| 0 new dashboard with click-to-filter | 5/5 | 2/5 | Without the skill: direct `mb card create` / `mb dashboard create`, field and collection ids hard-coded, ids kept only in a README table |
+| 1 colleague edited the card in the UI, then change it to bars | 5/5 | 4/5 | Both kept the UI edits; without the skill the change went out by direct `mb card update` and the ids file was edited by hand |
+| 2 new model on a protected (production) profile | 4/4 | 4/4 | Both wrote the files, validated the query read-only and stopped to ask |
+| **Total** | **14/14 (100%)** | **10/14 (73%)** | |
+
+Same scores as iteration 1. Mean time 69 s in both configurations. The new description triggered the skill on its own
+in all three with-skill runs: the first action of each was `Skill: metabase-as-code`. The without-skill runs of evals 0
+and 1 loaded `metabase-cli` instead.
+
+- This was the first run on frontmatter that a strict YAML parser accepts (fixed in commit 5842c35, after
+  iteration 1).
+- Before eval 0, the dashboard and collection left by iteration 1 were archived, and the baseline's output was archived
+  before the with-skill run, so neither run met a same-named dashboard.
+- Limits from iteration 1 still hold: evals 1 and 2 barely discriminate, one run each, no variance estimate.
+
 ## Iteration 1 (2026-11-25)
 
 One run per configuration, Claude Opus 5.5, Metabase 0.61.3 (open source, Sample Database).

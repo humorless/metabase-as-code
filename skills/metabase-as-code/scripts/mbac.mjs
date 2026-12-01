@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const VERSION = "0.3.0"; // keep equal to package.json; a test checks it
+const VERSION = "0.3.1"; // keep equal to package.json; a test checks it
 
 const USAGE = `mbac: keep Metabase cards, models and dashboards in a repo and push them with mb
 
@@ -31,6 +31,8 @@ Profile: --profile, else MBAC_PROFILE, else default_profile in mbac.json. Only p
 in mbac.json are accepted. MB_URL and MB_API_KEY are always removed from mb's environment, so
 the profile alone decides which Metabase is used.
 
+init     Creates the content root: ./metabase under the current directory (run it from the
+         repo root), or DIR with --root.
 push     Creates items without an id for this profile (a protected profile needs --create),
          updates the rest. Refuses to overwrite an item that changed in Metabase since the
          last push (someone edited it in the UI) unless --force; run diff first.
@@ -621,8 +623,15 @@ function diffView(kind, local, remote, def) {
 // ---------- commands ----------
 
 function cmdInit(opts) {
-  const root = path.resolve(opts.root || "metabase");
   if (!opts.profile || !opts.database) throw new UserError("init needs --profile NAME and --database DB_NAME");
+  // Without --root, init creates ./metabase; run inside metabase/ that would give metabase/metabase.
+  if (!opts.root && path.basename(process.cwd()) === "metabase") {
+    throw new UserError(
+      "init creates ./metabase, and the current directory is already named metabase. " +
+        "Run it from the repo root, or pass --root . to make this directory the content root",
+    );
+  }
+  const root = path.resolve(opts.root || "metabase");
   const cfgFile = path.join(root, "mbac.json");
   if (fs.existsSync(cfgFile)) throw new UserError(`${cfgFile} already exists`);
   const profile = { database: /^\d+$/.test(opts.database) ? Number(opts.database) : opts.database };

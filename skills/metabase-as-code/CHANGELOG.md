@@ -2,6 +2,16 @@
 
 All notable changes to this skill will be documented in this file.
 
+## [0.3.1] - 2026-12-01
+
+### Changed
+
+- `mbac init` refuses to run, without `--root`, inside a directory named `metabase`, which would create
+  `metabase/metabase/`. SKILL.md and `mbac --help` say to run it from the repo root
+- `SKILL.md` description is now a trigger condition (`Use when ...`) instead of a summary of what the skill does.
+  Evals rerun as iteration 2: 14/14 with the skill, 10/14 without, the skill triggered on its own in every run
+  (`evals/RESULTS.md`)
+
 ## [0.3.0] - 2026-12-01
 
 ### Added

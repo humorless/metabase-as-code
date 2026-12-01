@@ -221,6 +221,33 @@ test("diff ignores the lib/uuid keys Metabase adds to MBQL clauses", () => {
 });
 
 
+function runInit(cwd, extra = []) {
+  return spawnSync(process.execPath, [MBAC, "init", "--profile", "dev", "--database", "Warehouse", ...extra], {
+    cwd,
+    encoding: "utf8",
+  });
+}
+
+test("init creates ./metabase under the current directory", () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "mbac-init-"));
+  const r = runInit(cwd);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(fs.existsSync(path.join(cwd, "metabase", "mbac.json")));
+});
+
+test("init refuses inside a directory named metabase, unless --root is given", () => {
+  const cwd = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "mbac-init-")), "metabase");
+  fs.mkdirSync(cwd);
+  const r = runInit(cwd);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /repo root/);
+  assert.match(r.stderr, /--root \./);
+  assert.deepEqual(fs.readdirSync(cwd), [], "nothing written");
+  const ok = runInit(cwd, ["--root", "."]);
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.ok(fs.existsSync(path.join(cwd, "mbac.json")));
+});
+
 test("--version prints the version, without needing mbac.json", () => {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "mbac-version-"));
   const r = spawnSync(process.execPath, [MBAC, "--version"], { cwd, encoding: "utf8" });

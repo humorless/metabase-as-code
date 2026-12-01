@@ -93,10 +93,35 @@ records say so rather than claim other agents were tested.
 
 ## 2026-12-01 — mbac --version reads a constant in the script, checked against package.json
 
-Before: `mbac` printed no version. A project that copied `mbac.mjs` (coip-metabase-dashboard) recorded the release only in a
-comment it added by hand.
+Before: `mbac` printed no version. A project that copied `mbac.mjs` (coip-metabase-dashboard) recorded the release
+only in a comment it added by hand.
 Decision: `mbac.mjs` holds `const VERSION`; `mbac --version` prints `mbac <version>` and works without `mbac.json`. A test
 asserts the output format everywhere, and equality with `package.json` when the test runs inside this repo. Version 0.3.0.
 Reason: The script must stay a single file with no dependencies, and an installed skill or a copied script has no
 `package.json` next to it, so the version cannot be read at run time. The test catches a release that bumps one and not
 the other. The copied tests still pass in another repo, where only the format is checked.
+
+## 2026-12-01 — SKILL.md description as a trigger condition, not a summary
+
+Before: The description opened with what the skill does ("Keep Metabase cards ... as files in a repo and push them with
+the bundled mbac script ..."), followed by when to use it.
+Decision: The description starts with `Use when` and lists only when to use it: the kinds of change, "before calling
+`mb card create/update` or `mb dashboard create/update` yourself", example requests, and the metabase-cli exclusion.
+The summary of the workflow was removed.
+Reason: obra/superpowers v7.0.2 (`writing-skills/references/discovery.md`) found that an agent follows a description that
+summarizes the workflow and skips the body. Here the risk was low (the body is needed to find `mbac` at all,
+and `mbac`'s refusals name the next step), but the change also had to show that triggering does not depend on the summary.
+Iteration 2 (`skills/metabase-as-code/evals/RESULTS.md`): 14/14 with the skill, 10/14 without, same as iteration 1;
+the skill triggered on its own in all three with-skill runs.
+
+## 2026-12-01 — mbac init refuses to run inside a directory named metabase
+
+Before: Without `--root`, `mbac init` created `./metabase` wherever it ran. SKILL.md said the content root is usually
+`<repo>/metabase/` but not where to run init.
+Decision: SKILL.md says to run init from the repo root and not to create or enter `metabase/` first; `mbac --help`
+says the same. Without `--root`, init refuses when the current directory is named `metabase`, and says to run it from
+the repo root or pass `--root .`.
+Reason: In eval iteration 2 (eval 0, with the skill) the agent ran `mkdir -p metabase && cd metabase` before init and
+got `metabase/metabase/`; it noticed from the output and redid it, one extra turn. A nested `metabase/metabase` is
+never what anyone wants, so the tool refuses rather than guesses, as it does elsewhere. Tests: "init creates
+./metabase under the current directory", "init refuses inside a directory named metabase, unless --root is given".

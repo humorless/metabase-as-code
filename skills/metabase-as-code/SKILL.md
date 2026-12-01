@@ -1,7 +1,7 @@
 ---
 name: metabase-as-code
 description: >-
-  Keep Metabase cards, questions, models, metrics and dashboards as files in a repo and push them with the bundled mbac script (built on the official mb CLI), instead of creating or editing them directly in Metabase. Use this skill BEFORE creating or changing any Metabase card, model or dashboard from the terminal, and prefer it over calling "mb card create/update" or "mb dashboard create/update" yourself. Trigger it whenever the user wants to build, change, deploy, sync or fix Metabase content, e.g. "make a Metabase dashboard for X", "add a model on top of this table", "push this to Metabase", "update the pivot card", "someone changed the dashboard in the UI", "set up drill-down between dashboards", "deploy the Metabase content to production", or when a repo has a metabase/ folder with mbac.json. Not for reading data, ad-hoc queries, or Metabase admin settings: use metabase-cli for those.
+  Use when creating, changing, deploying or fixing Metabase cards, questions, models, metrics or dashboards, and before calling "mb card create/update" or "mb dashboard create/update" yourself. For example: "make a Metabase dashboard for X", "add a model on top of this table", "push this to Metabase", "update the pivot card", "someone changed the dashboard in the UI", "set up drill-down between dashboards", "deploy the Metabase content to production", or a repo with a metabase/ folder holding mbac.json. Not for reading data, ad-hoc queries or Metabase admin settings; use metabase-cli for those.
 ---
 
 # metabase-as-code
@@ -25,7 +25,8 @@ by walking up from the current directory.
 - **It exists**: read `mbac.json` (profiles, which ones are protected) and run `mbac status`.
   Status shows which definitions are pushed, and which ones changed in Metabase since the last push.
 - **It does not exist**: ask which `mb` profile and which Metabase database to use if it is not
-  obvious (`mb auth list`, `mb db list --profile P`), then:
+  obvious (`mb auth list`, `mb db list --profile P`), then run this from the repo root. It creates
+  `./metabase/`; do not create or enter that directory first (`--root DIR` puts it elsewhere):
 
   ```bash
   mbac init --profile <profile> --database "<database name in Metabase>"   # add --protected for production
