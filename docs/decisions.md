@@ -90,3 +90,13 @@ naming Claude Code.
 Reason: Nothing in `SKILL.md` or `mbac` depends on Claude Code: the skill is plain `SKILL.md` plus a Node script that
 calls `mb`, and `npx skills install` installs it for other agents too. The evals only ran on Claude Code, so the
 records say so rather than claim other agents were tested.
+
+## 2026-12-01 — mbac --version reads a constant in the script, checked against package.json
+
+Before: `mbac` printed no version. A project that copied `mbac.mjs` (coip-metabase-dashboard) recorded the release only in a
+comment it added by hand.
+Decision: `mbac.mjs` holds `const VERSION`; `mbac --version` prints `mbac <version>` and works without `mbac.json`. A test
+asserts the output format everywhere, and equality with `package.json` when the test runs inside this repo. Version 0.3.0.
+Reason: The script must stay a single file with no dependencies, and an installed skill or a copied script has no
+`package.json` next to it, so the version cannot be read at run time. The test catches a release that bumps one and not
+the other. The copied tests still pass in another repo, where only the format is checked.

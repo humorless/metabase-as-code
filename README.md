@@ -4,7 +4,7 @@ An agent skill (`SKILL.md`) that makes AI coding agents keep Metabase cards, mod
 and deploy them with the official [`mb` CLI](https://github.com/metabase/metabase-cli), instead of clicking or calling
 the API until the content exists only inside Metabase.
 
-> **Version 0.2.0**: adds the [drill-path example](examples/drill-path) and two `mbac` fixes found while building it.
+> **Version 0.3.0**: `mbac --version` prints the version, so a project that copies `mbac.mjs` can tell which release it has.
 > One skill, `metabase-as-code`, with its push tool `mbac`. See [CHANGELOG](#changelog).
 
 ## Why This Skill?
@@ -188,7 +188,7 @@ archive the item there and remove its entry from `ids/<profile>.json`.
 
 ## Validation
 
-- **`mbac`**: 11 tests against a fake `mb` (`npm test`) cover placeholder resolution, dependency order, the
+- **`mbac`**: 12 tests against a fake `mb` (`npm test`) cover placeholder resolution, dependency order, the
   protected-profile and UI-edit guards, `MB_URL` removal, column metadata and cycle detection.
 - **Live run**: pushed models, MBQL questions on a model, and two dashboards linked by click behavior to Metabase
   0.61.3 (open source, Sample Database). The UI-edit guard and `diff` were checked the same way.
@@ -210,6 +210,11 @@ archive the item there and remove its entry from `ids/<profile>.json`.
 - **One tool, no dependencies**: `mbac` is a single Node script that only calls `mb`.
 
 ## Changelog
+
+### 0.3.0 Release (2026-12-01)
+
+- **metabase-as-code**: [v0.3.0](./skills/metabase-as-code/CHANGELOG.md)
+  - `mbac --version` prints `mbac <version>`; a test keeps it equal to `package.json`
 
 ### 0.2.0 Release (2026-11-28)
 

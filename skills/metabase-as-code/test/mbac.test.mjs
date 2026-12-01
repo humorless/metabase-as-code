@@ -219,3 +219,14 @@ test("diff ignores the lib/uuid keys Metabase adds to MBQL clauses", () => {
   const r = t.run(["diff", "metabase/cards/by_day.json"]);
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
+
+
+test("--version prints the version, without needing mbac.json", () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "mbac-version-"));
+  const r = spawnSync(process.execPath, [MBAC, "--version"], { cwd, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout.trim(), /^mbac \d+\.\d+\.\d+$/);
+  // In the metabase-as-code repo, the version must match package.json (copies elsewhere have none).
+  const pkg = path.join(here, "..", "..", "..", "package.json");
+  if (fs.existsSync(pkg)) assert.equal(r.stdout.trim(), `mbac ${JSON.parse(fs.readFileSync(pkg, "utf8")).version}`);
+});

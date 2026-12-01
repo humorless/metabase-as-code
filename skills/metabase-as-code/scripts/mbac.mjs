@@ -8,6 +8,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+const VERSION = "0.3.0"; // keep equal to package.json; a test checks it
+
 const USAGE = `mbac: keep Metabase cards, models and dashboards in a repo and push them with mb
 
 Usage:
@@ -17,6 +19,7 @@ Usage:
   mbac.mjs diff <file> [--profile NAME]
   mbac.mjs push [--create] [--force] [--profile NAME] <file>...
   mbac.mjs push --all [--create] [--force] [--profile NAME]
+  mbac.mjs --version
 
 Files are paths to definitions under the content root (the directory holding mbac.json,
 found by walking up from the current directory, or given with --root).
@@ -720,6 +723,10 @@ function cmdPush(project, opts) {
 
 function main(argv) {
   const [cmd, ...rest] = argv;
+  if (cmd === "--version") {
+    log(`mbac ${VERSION}`);
+    return 0;
+  }
   if (!cmd || ["--help", "-h", "help"].includes(cmd)) {
     log(USAGE);
     return 0;

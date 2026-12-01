@@ -2,6 +2,14 @@
 
 All notable changes to this skill will be documented in this file.
 
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- `mbac --version` prints `mbac <version>`, without needing `mbac.json`. Projects that copy `mbac.mjs` into their
+  own repo can check which release they have. The version is a constant in the script, and a test checks that it equals
+  `package.json`
+
 ## [0.2.0] - 2026-11-28
 
 ### Changed
